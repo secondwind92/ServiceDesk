@@ -1,24 +1,24 @@
-# \# ServiceDesk
+﻿# # ServiceDesk
 
 # 
 
-# !\[Version](https://img.shields.io/badge/version-1.0.0-blue)
+# ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 
-# !\[CI](https://github.com/secondwind92/ServiceDesk/actions/workflows/ci.yml/badge.svg)
+# ![CI](https://github.com/secondwind92/ServiceDesk/actions/workflows/ci.yml/badge.svg)
 
-# !\[Python](https://img.shields.io/badge/Python-3.12-3776AB)
+# ![Python](https://img.shields.io/badge/Python-3.12-3776AB)
 
-# !\[React](https://img.shields.io/badge/React-61DAFB)
+# ![React](https://img.shields.io/badge/React-61DAFB)
 
-# !\[TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
+# ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
 
-# !\[PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1)
+# ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1)
 
-# !\[Docker](https://img.shields.io/badge/Docker-2496ED)
+# ![Docker](https://img.shields.io/badge/Docker-2496ED)
 
 # 
 
-# \## Overview
+# ## Overview
 
 # 
 
@@ -34,89 +34,89 @@
 
 # 
 
-# \## Features
+# ## Features
 
 # 
 
-# \### IT Service Management
+# ### IT Service Management
 
 # 
 
-# \- Ticket management
+# - Ticket management
 
-# \- Incident management
+# - Incident management
 
-# \- Service request management
+# - Service request management
 
-# \- Problem management
+# - Problem management
 
-# \- Change management
+# - Change management
 
-# \- Department management
+# - Department management
 
-# \- IT asset management
+# - IT asset management
 
-# \- Knowledge base
-
-# 
-
-# \### SLA Management
+# - Knowledge base
 
 # 
 
-# \- Configurable resolution targets
-
-# \- Priority-based service-level agreements
-
-# \- Overdue ticket monitoring
-
-# \- SLA dashboard
-
-# \- Overdue alerts
+# ### SLA Management
 
 # 
 
-# \### Reporting and Analytics
+# - Configurable resolution targets
+
+# - Priority-based service-level agreements
+
+# - Overdue ticket monitoring
+
+# - SLA dashboard
+
+# - Overdue alerts
 
 # 
 
-# \- Ticket status dashboards
-
-# \- Workload analytics
-
-# \- Priority distribution
-
-# \- CSV report exports
-
-# \- Global search
+# ### Reporting and Analytics
 
 # 
 
-# \### Security and Administration
+# - Ticket status dashboards
+
+# - Workload analytics
+
+# - Priority distribution
+
+# - CSV report exports
+
+# - Global search
 
 # 
 
-# \- JWT authentication
-
-# \- Argon2 password hashing
-
-# \- Role-based access control
-
-# \- Administrator, technician, and employee roles
-
-# \- Login rate limiting
-
-# \- Password management
-
-# \- Credential-based session invalidation
-
-# \- Environment-based configuration
-
-# \- Protected API endpoints
+# ### Security and Administration
 
 # 
 
-# \### Demonstration Environment
+# - JWT authentication
+
+# - Argon2 password hashing
+
+# - Role-based access control
+
+# - Administrator, technician, and employee roles
+
+# - Login rate limiting
+
+# - Password management
+
+# - Credential-based session invalidation
+
+# - Environment-based configuration
+
+# - Protected API endpoints
+
+# 
+
+# ### Demonstration Environment
 
 # 
 
@@ -124,11 +124,11 @@
 
 # 
 
-# \- 150 sample tickets
+# - 150 sample tickets
 
-# \- 100 sample assets
+# - 100 sample assets
 
-# \- 25 knowledge base articles
+# - 25 knowledge base articles
 
 # 
 
@@ -136,7 +136,7 @@
 
 # 
 
-# \## Technology Stack
+# ## Technology Stack
 
 # 
 
@@ -168,7 +168,7 @@
 
 # 
 
-# \## System Architecture
+# ## System Architecture
 
 # 
 
@@ -176,43 +176,43 @@
 
 # flowchart TD
 
-# &#x20;   U\[Web Browser]
+#     U[Web Browser]
 
-# &#x20;   F\[React and TypeScript Frontend]
+#     F[React and TypeScript Frontend]
 
-# &#x20;   A\[FastAPI REST API]
+#     A[FastAPI REST API]
 
-# &#x20;   S\[Authentication and Authorization]
+#     S[Authentication and Authorization]
 
-# &#x20;   B\[ITSM Business Logic]
+#     B[ITSM Business Logic]
 
-# &#x20;   O\[SQLAlchemy ORM]
+#     O[SQLAlchemy ORM]
 
-# &#x20;   D\[(PostgreSQL Database)]
+#     D[(PostgreSQL Database)]
 
-# &#x20;   G\[GitHub Actions]
+#     G[GitHub Actions]
 
-# &#x20;   T\[Automated API Tests]
+#     T[Automated API Tests]
 
-# &#x20;   V\[Frontend Build]
+#     V[Frontend Build]
 
 # 
 
-# &#x20;   U --> F
+#     U --> F
 
-# &#x20;   F -->|HTTP / JSON| A
+#     F -->|HTTP / JSON| A
 
-# &#x20;   A --> S
+#     A --> S
 
-# &#x20;   S --> B
+#     S --> B
 
-# &#x20;   B --> O
+#     B --> O
 
-# &#x20;   O --> D
+#     O --> D
 
-# &#x20;   G --> T
+#     G --> T
 
-# &#x20;   G --> V
+#     G --> V
 
 # ```
 
@@ -222,7 +222,7 @@
 
 # 
 
-# \## Project Structure
+# ## Project Structure
 
 # 
 
@@ -230,71 +230,71 @@
 
 # ServiceDesk/
 
-# ├── .github/
+# â”œâ”€â”€ .github/
 
-# │   └── workflows/
+# â”‚   â””â”€â”€ workflows/
 
-# │       └── ci.yml
+# â”‚       â””â”€â”€ ci.yml
 
-# ├── backend/
+# â”œâ”€â”€ backend/
 
-# │   ├── tests/
+# â”‚   â”œâ”€â”€ tests/
 
-# │   │   ├── test\_api.py
+# â”‚   â”‚   â”œâ”€â”€ test_api.py
 
-# │   │   └── test\_security.py
+# â”‚   â”‚   â””â”€â”€ test_security.py
 
-# │   ├── Dockerfile
+# â”‚   â”œâ”€â”€ Dockerfile
 
-# │   ├── main.py
+# â”‚   â”œâ”€â”€ main.py
 
-# │   └── requirements.txt
+# â”‚   â””â”€â”€ requirements.txt
 
-# ├── frontend/
+# â”œâ”€â”€ frontend/
 
-# │   ├── src/
+# â”‚   â”œâ”€â”€ src/
 
-# │   │   ├── main.tsx
+# â”‚   â”‚   â”œâ”€â”€ main.tsx
 
-# │   │   └── style.css
+# â”‚   â”‚   â””â”€â”€ style.css
 
-# │   ├── Dockerfile
+# â”‚   â”œâ”€â”€ Dockerfile
 
-# │   ├── index.html
+# â”‚   â”œâ”€â”€ index.html
 
-# │   └── package.json
+# â”‚   â””â”€â”€ package.json
 
-# ├── .env.example
+# â”œâ”€â”€ .env.example
 
-# ├── .gitignore
+# â”œâ”€â”€ .gitignore
 
-# ├── compose.yaml
+# â”œâ”€â”€ compose.yaml
 
-# ├── SECURITY-UPDATE.md
+# â”œâ”€â”€ SECURITY-UPDATE.md
 
-# └── README.md
+# â””â”€â”€ README.md
 
 # ```
 
 # 
 
-# \## Getting Started
+# ## Getting Started
 
 # 
 
-# \### Prerequisites
+# ### Prerequisites
 
 # 
 
-# \- Git
+# - Git
 
-# \- Docker
+# - Docker
 
-# \- Docker Compose
+# - Docker Compose
 
 # 
 
-# \### 1. Clone the Repository
+# ### 1. Clone the Repository
 
 # 
 
@@ -308,7 +308,7 @@
 
 # 
 
-# \### 2. Configure Environment Variables
+# ### 2. Configure Environment Variables
 
 # 
 
@@ -348,7 +348,7 @@
 
 # 
 
-# \### 3. Start the Application
+# ### 3. Start the Application
 
 # 
 
@@ -360,7 +360,7 @@
 
 # 
 
-# \### 4. Access ServiceDesk
+# ### 4. Access ServiceDesk
 
 # 
 
@@ -382,7 +382,7 @@
 
 # 
 
-# \### 5. Stop the Application
+# ### 5. Stop the Application
 
 # 
 
@@ -398,7 +398,7 @@
 
 # 
 
-# \## Automated Testing
+# ## Automated Testing
 
 # 
 
@@ -406,15 +406,15 @@
 
 # 
 
-# \- Protected API endpoints
+# - Protected API endpoints
 
-# \- OpenAPI schema availability
+# - OpenAPI schema availability
 
-# \- Credential stamp invalidation after password changes
+# - Credential stamp invalidation after password changes
 
-# \- Login rate limiting
+# - Login rate limiting
 
-# \- Employee permission restrictions
+# - Employee permission restrictions
 
 # 
 
@@ -424,7 +424,7 @@
 
 # ```bash
 
-# docker compose exec -e DATABASE\_URL=sqlite:// -e JWT\_SECRET=testing-only-secret-not-for-production-1234567890 api python -m pytest tests -v
+# docker compose exec -e DATABASE_URL=sqlite:// -e JWT_SECRET=testing-only-secret-not-for-production-1234567890 api python -m pytest tests -v
 
 # ```
 
@@ -434,7 +434,7 @@
 
 # 
 
-# \## Continuous Integration
+# ## Continuous Integration
 
 # 
 
@@ -446,13 +446,13 @@
 
 # 
 
-# \- Python dependency installation
+# - Python dependency installation
 
-# \- Automated backend testing
+# - Automated backend testing
 
-# \- Node.js dependency installation
+# - Node.js dependency installation
 
-# \- Frontend production build
+# - Frontend production build
 
 # 
 
@@ -460,7 +460,7 @@
 
 # 
 
-# \## Data Persistence
+# ## Data Persistence
 
 # 
 
@@ -476,7 +476,7 @@
 
 # 
 
-# \## Security Considerations
+# ## Security Considerations
 
 # 
 
@@ -488,45 +488,45 @@
 
 # 
 
-# \## Future Improvements
+# ## Future Improvements
 
 # 
 
-# \- Alembic database migrations
+# - Alembic database migrations
 
-# \- Comprehensive audit logging
+# - Comprehensive audit logging
 
-# \- Automated SLA escalations
+# - Automated SLA escalations
 
-# \- File attachment management
+# - File attachment management
 
-# \- Expanded integration and end-to-end testing
+# - Expanded integration and end-to-end testing
 
-# \- Production deployment configuration
+# - Production deployment configuration
 
-# \- Background notification processing
+# - Background notification processing
 
-# \- Expanded analytics and reporting
-
-# 
-
-# \## Release
+# - Expanded analytics and reporting
 
 # 
 
-# Current version: \*\*v1.0.0\*\*
+# ## Release
 
 # 
 
-# \[View releases](https://github.com/secondwind92/ServiceDesk/releases)
+# Current version: **v1.0.0**
 
 # 
 
-# \## Author
+# [View releases](https://github.com/secondwind92/ServiceDesk/releases)
 
 # 
 
-# \*\*Len Springs\*\*
+# ## Author
+
+# 
+
+# **Len Springs**
 
 # 
 
@@ -534,13 +534,14 @@
 
 # 
 
-# \[GitHub](https://github.com/secondwind92)
+# [GitHub](https://github.com/secondwind92)
 
 # 
 
-# \---
+# ---
 
 # 
 
 # ServiceDesk is an independent software engineering portfolio project demonstrating enterprise IT service management concepts and modern full-stack development practices.
+
 
