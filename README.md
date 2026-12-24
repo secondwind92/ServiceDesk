@@ -1,547 +1,157 @@
-﻿# # ServiceDesk
+# ServiceDesk
+
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![CI](https://github.com/secondwind92/ServiceDesk/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB)
+![React](https://img.shields.io/badge/React-61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1)
+![Docker](https://img.shields.io/badge/Docker-2496ED)
+
+## Overview
+
+ServiceDesk is a full-stack IT service management (ITSM) portfolio application for managing tickets, incidents, service requests, assets, and service-level agreements. It combines a React frontend, FastAPI REST API, PostgreSQL database, and containerized local deployment.
+
+## Application Screenshots
+
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Ticket Management
+![Ticket Management](docs/screenshots/tickets.png)
+
+### Asset Management
+![Asset Management](docs/screenshots/assets.png)
+
+### SLA Management
+![SLA Management](docs/screenshots/sla.png)
+
+### Analytics
+![Analytics](docs/screenshots/analytics.png)
+
+### Authentication
+![Authentication](docs/screenshots/login.png)
+
+## Features
+
+- Ticket, incident, service request, problem, change, and department management
+- Asset tracking and knowledge base
+- Configurable SLA targets and overdue monitoring
+- Workload analytics, global search, and CSV reporting
+- JWT authentication, Argon2 password hashing, role-based access control, and login rate limiting
+- Administrator-controlled fictional demo data: 150 tickets, 100 assets, and 25 articles
 
-# 
+## Technology Stack
 
-# ![Version](https://img.shields.io/badge/version-1.0.0-blue)
+| Layer | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite, CSS |
+| Backend | Python 3.12, FastAPI, SQLAlchemy |
+| Database | PostgreSQL 16 |
+| Authentication | JWT, Argon2 |
+| Deployment | Docker Compose |
+| Testing | Pytest, HTTPX |
+| CI | GitHub Actions |
 
-# ![CI](https://github.com/secondwind92/ServiceDesk/actions/workflows/ci.yml/badge.svg)
+## System Architecture
 
-# ![Python](https://img.shields.io/badge/Python-3.12-3776AB)
+```mermaid
+flowchart LR
+    U[Web Browser] --> F[React Frontend]
+    F -->|HTTP / JSON| A[FastAPI REST API]
+    A --> S[Authentication and Authorization]
+    S --> B[ITSM Business Logic]
+    B --> O[SQLAlchemy ORM]
+    O --> D[(PostgreSQL)]
+    G[GitHub Actions] --> T[Backend Tests]
+    G --> V[Frontend Build]
+```
 
-# ![React](https://img.shields.io/badge/React-61DAFB)
+The frontend, API, and database run as separate Docker Compose services. A Docker volume preserves database records.
 
-# ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
+## Project Structure
 
-# ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1)
+```text
+ServiceDesk/
+  .github/workflows/ci.yml
+  backend/
+    tests/
+    Dockerfile
+    main.py
+    requirements.txt
+  frontend/
+    src/
+    Dockerfile
+    index.html
+    package.json
+  docs/screenshots/
+  .env.example
+  .gitignore
+  compose.yaml
+  SECURITY-UPDATE.md
+  README.md
+```
 
-# ![Docker](https://img.shields.io/badge/Docker-2496ED)
+## Getting Started
 
-# 
+Prerequisites: Git, Docker, and Docker Compose.
 
-# ## Overview
+```bash
+git clone https://github.com/secondwind92/ServiceDesk.git
+cd ServiceDesk
+```
 
-# 
+Copy `.env.example` to `.env` (PowerShell: `Copy-Item .env.example .env`; Linux/macOS: `cp .env.example .env`). Configure unique administrator and database passwords and a JWT secret. Never commit `.env`.
 
-# ServiceDesk is a full-stack IT Service Management (ITSM) platform designed to centralize IT operations, streamline service requests, manage incidents, track organizational assets, and monitor service-level agreements.
+```bash
+docker compose up --build -d
+```
 
-# 
+| Service | URL |
+|---|---|
+| Web application | http://localhost:3000 |
+| REST API | http://localhost:8000 |
+| Swagger UI | http://localhost:8000/docs |
+| Health check | http://localhost:8000/health |
 
-# Inspired by enterprise IT service management workflows, ServiceDesk combines a modern web interface with a Python REST API, relational database, role-based authentication, and containerized deployment.
+Sign in as `admin` using the password configured at initial setup.
 
-# 
+To stop the services while preserving the database volume:
 
-# The project demonstrates practical software engineering skills across frontend development, backend architecture, database management, application security, automated testing, and continuous integration.
+```bash
+docker compose down
+```
 
-# 
+## Automated Testing
 
-# ## Features
+Five baseline tests cover protected endpoints, OpenAPI schema availability, credential stamp changes, login rate limiting, and employee permission restrictions.
 
-# 
+```bash
+docker compose exec -e DATABASE_URL=sqlite:// -e JWT_SECRET=testing-only-secret-not-for-production-1234567890 api python -m pytest tests -v
+```
 
-# ### IT Service Management
+All five tests passed locally for the initial release. GitHub Actions runs backend tests and a frontend production build on pushes and pull requests. The initial main branch and v1.0.0 tag passed CI.
 
-# 
+## Data and Security
 
-# - Ticket management
+Back up PostgreSQL before upgrades. Demo generation adds fictional records to the current database; use a separate installation if isolation is needed. Do not remove Docker volumes unless you intend to delete stored data.
 
-# - Incident management
+ServiceDesk is intended for local development and portfolio demonstration, not production deployment. Baseline security controls are implemented, but comprehensive security and integration testing remain outstanding. SLA alerts are computed on request rather than delivered by a background notification service.
 
-# - Service request management
+## Future Improvements
 
-# - Problem management
+- Alembic migrations and comprehensive audit logging
+- Background SLA escalation and notifications
+- File attachment management
+- Expanded integration and end-to-end testing
+- Production deployment configuration
 
-# - Change management
+## Release
 
-# - Department management
+Version: **v1.0.0** — [Releases](https://github.com/secondwind92/ServiceDesk/releases)
 
-# - IT asset management
+## Author
 
-# - Knowledge base
+**Len Springs** — Software Engineering | Full-Stack Development | Information Technology
 
-# 
-
-# ### SLA Management
-
-# 
-
-# - Configurable resolution targets
-
-# - Priority-based service-level agreements
-
-# - Overdue ticket monitoring
-
-# - SLA dashboard
-
-# - Overdue alerts
-
-# 
-
-# ### Reporting and Analytics
-
-# 
-
-# - Ticket status dashboards
-
-# - Workload analytics
-
-# - Priority distribution
-
-# - CSV report exports
-
-# - Global search
-
-# 
-
-# ### Security and Administration
-
-# 
-
-# - JWT authentication
-
-# - Argon2 password hashing
-
-# - Role-based access control
-
-# - Administrator, technician, and employee roles
-
-# - Login rate limiting
-
-# - Password management
-
-# - Credential-based session invalidation
-
-# - Environment-based configuration
-
-# - Protected API endpoints
-
-# 
-
-# ### Demonstration Environment
-
-# 
-
-# An administrator-controlled demonstration generator provides:
-
-# 
-
-# - 150 sample tickets
-
-# - 100 sample assets
-
-# - 25 knowledge base articles
-
-# 
-
-# Demo records are fictional and intended for evaluating application functionality.
-
-# 
-
-# ## Technology Stack
-
-# 
-
-# | Layer | Technology |
-
-# |---|---|
-
-# | Frontend | React, TypeScript, Vite, CSS |
-
-# | Backend | Python 3.12, FastAPI |
-
-# | Database | PostgreSQL 16 |
-
-# | ORM | SQLAlchemy |
-
-# | Authentication | JWT |
-
-# | Password Hashing | Argon2 |
-
-# | API Documentation | OpenAPI, Swagger UI |
-
-# | Containerization | Docker, Docker Compose |
-
-# | Testing | Pytest, HTTPX |
-
-# | Continuous Integration | GitHub Actions |
-
-# | Version Control | Git, GitHub |
-
-# 
-
-# ## System Architecture
-
-# 
-
-# ```mermaid
-
-# flowchart TD
-
-#     U[Web Browser]
-
-#     F[React and TypeScript Frontend]
-
-#     A[FastAPI REST API]
-
-#     S[Authentication and Authorization]
-
-#     B[ITSM Business Logic]
-
-#     O[SQLAlchemy ORM]
-
-#     D[(PostgreSQL Database)]
-
-#     G[GitHub Actions]
-
-#     T[Automated API Tests]
-
-#     V[Frontend Build]
-
-# 
-
-#     U --> F
-
-#     F -->|HTTP / JSON| A
-
-#     A --> S
-
-#     S --> B
-
-#     B --> O
-
-#     O --> D
-
-#     G --> T
-
-#     G --> V
-
-# ```
-
-# 
-
-# The frontend, backend, and database run as separate services managed by Docker Compose. PostgreSQL data is persisted using a Docker volume.
-
-# 
-
-# ## Project Structure
-
-# 
-
-# ```text
-
-# ServiceDesk/
-
-# â”œâ”€â”€ .github/
-
-# â”‚   â””â”€â”€ workflows/
-
-# â”‚       â””â”€â”€ ci.yml
-
-# â”œâ”€â”€ backend/
-
-# â”‚   â”œâ”€â”€ tests/
-
-# â”‚   â”‚   â”œâ”€â”€ test_api.py
-
-# â”‚   â”‚   â””â”€â”€ test_security.py
-
-# â”‚   â”œâ”€â”€ Dockerfile
-
-# â”‚   â”œâ”€â”€ main.py
-
-# â”‚   â””â”€â”€ requirements.txt
-
-# â”œâ”€â”€ frontend/
-
-# â”‚   â”œâ”€â”€ src/
-
-# â”‚   â”‚   â”œâ”€â”€ main.tsx
-
-# â”‚   â”‚   â””â”€â”€ style.css
-
-# â”‚   â”œâ”€â”€ Dockerfile
-
-# â”‚   â”œâ”€â”€ index.html
-
-# â”‚   â””â”€â”€ package.json
-
-# â”œâ”€â”€ .env.example
-
-# â”œâ”€â”€ .gitignore
-
-# â”œâ”€â”€ compose.yaml
-
-# â”œâ”€â”€ SECURITY-UPDATE.md
-
-# â””â”€â”€ README.md
-
-# ```
-
-# 
-
-# ## Getting Started
-
-# 
-
-# ### Prerequisites
-
-# 
-
-# - Git
-
-# - Docker
-
-# - Docker Compose
-
-# 
-
-# ### 1. Clone the Repository
-
-# 
-
-# ```bash
-
-# git clone https://github.com/secondwind92/ServiceDesk.git
-
-# cd ServiceDesk
-
-# ```
-
-# 
-
-# ### 2. Configure Environment Variables
-
-# 
-
-# Copy `.env.example` to `.env`.
-
-# 
-
-# Windows PowerShell:
-
-# 
-
-# ```powershell
-
-# Copy-Item .env.example .env
-
-# ```
-
-# 
-
-# Linux or macOS:
-
-# 
-
-# ```bash
-
-# cp .env.example .env
-
-# ```
-
-# 
-
-# Configure the administrator password, PostgreSQL password, JWT secret, and other required environment variables.
-
-# 
-
-# Use unique credentials. Never commit the `.env` file.
-
-# 
-
-# ### 3. Start the Application
-
-# 
-
-# ```bash
-
-# docker compose up --build -d
-
-# ```
-
-# 
-
-# ### 4. Access ServiceDesk
-
-# 
-
-# | Service | URL |
-
-# |---|---|
-
-# | Web Application | http://localhost:3000 |
-
-# | REST API | http://localhost:8000 |
-
-# | Swagger Documentation | http://localhost:8000/docs |
-
-# | Health Check | http://localhost:8000/health |
-
-# 
-
-# Sign in using the administrator account and password configured during initial setup.
-
-# 
-
-# ### 5. Stop the Application
-
-# 
-
-# ```bash
-
-# docker compose down
-
-# ```
-
-# 
-
-# The database volume is preserved during a normal shutdown.
-
-# 
-
-# ## Automated Testing
-
-# 
-
-# The backend includes five baseline automated tests covering:
-
-# 
-
-# - Protected API endpoints
-
-# - OpenAPI schema availability
-
-# - Credential stamp invalidation after password changes
-
-# - Login rate limiting
-
-# - Employee permission restrictions
-
-# 
-
-# Run the tests inside the backend container:
-
-# 
-
-# ```bash
-
-# docker compose exec -e DATABASE_URL=sqlite:// -e JWT_SECRET=testing-only-secret-not-for-production-1234567890 api python -m pytest tests -v
-
-# ```
-
-# 
-
-# The initial release successfully passed all five local automated tests.
-
-# 
-
-# ## Continuous Integration
-
-# 
-
-# GitHub Actions automatically validates the application on pushes and pull requests.
-
-# 
-
-# The CI pipeline performs:
-
-# 
-
-# - Python dependency installation
-
-# - Automated backend testing
-
-# - Node.js dependency installation
-
-# - Frontend production build
-
-# 
-
-# The initial main branch and v1.0.0 tag both passed continuous integration.
-
-# 
-
-# ## Data Persistence
-
-# 
-
-# PostgreSQL provides persistent relational storage for application records.
-
-# 
-
-# Database backups should be created before upgrades or schema changes.
-
-# 
-
-# Do not remove Docker volumes unless permanent deletion of application data is intended.
-
-# 
-
-# ## Security Considerations
-
-# 
-
-# ServiceDesk implements baseline application security controls, including authentication, authorization, password hashing, login rate limiting, and environment-based secret management.
-
-# 
-
-# The application is intended for local development and portfolio demonstration. It has not undergone a comprehensive production security audit.
-
-# 
-
-# ## Future Improvements
-
-# 
-
-# - Alembic database migrations
-
-# - Comprehensive audit logging
-
-# - Automated SLA escalations
-
-# - File attachment management
-
-# - Expanded integration and end-to-end testing
-
-# - Production deployment configuration
-
-# - Background notification processing
-
-# - Expanded analytics and reporting
-
-# 
-
-# ## Release
-
-# 
-
-# Current version: **v1.0.0**
-
-# 
-
-# [View releases](https://github.com/secondwind92/ServiceDesk/releases)
-
-# 
-
-# ## Author
-
-# 
-
-# **Len Springs**
-
-# 
-
-# Software Engineering | Full-Stack Development | Information Technology
-
-# 
-
-# [GitHub](https://github.com/secondwind92)
-
-# 
-
-# ---
-
-# 
-
-# ServiceDesk is an independent software engineering portfolio project demonstrating enterprise IT service management concepts and modern full-stack development practices.
-
-
+[GitHub](https://github.com/secondwind92)
